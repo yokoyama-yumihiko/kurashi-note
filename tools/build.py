@@ -303,6 +303,16 @@ def footer(prefix="../"):
   {FOOTER_END}"""
 
 
+def pwa_tags(prefix="../"):
+    """ホーム画面アプリ（PWA）：manifest と、電波がない時用の sw.js の登録。"""
+    return (f'\n  <link rel="manifest" href="{prefix}manifest.webmanifest">'
+            f'\n  <meta name="theme-color" content="#FFFFFF">'
+            f'\n  <meta name="mobile-web-app-capable" content="yes">'
+            f'\n  <meta name="apple-mobile-web-app-capable" content="yes">'
+            f'\n  <meta name="apple-mobile-web-app-title" content="くらしノート">'
+            f'\n  <script>if("serviceWorker"in navigator)navigator.serviceWorker.register("{prefix}sw.js")</script>')
+
+
 def head_extras(title, description, prefix="../"):
     """SNS・LINEで共有されたときのカード（OGP）と、ブラウザのアイコン。"""
     desc = description or "藤沢・寒川の暮らしの情報を毎朝まとめて。今朝のニュース・くらしの制度・イベント・グルメ"
@@ -314,7 +324,7 @@ def head_extras(title, description, prefix="../"):
   <meta property="og:image" content="{SITE_URL}assets/ogp.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="{prefix}assets/favicon.png">
-  <link rel="apple-touch-icon" href="{prefix}assets/apple-touch-icon.png">"""
+  <link rel="apple-touch-icon" href="{prefix}assets/apple-touch-icon.png">""" + pwa_tags(prefix)
 
 
 def share_links(url, text):
@@ -874,6 +884,8 @@ def build():
             text = text.replace("</body>", f"  {footer(prefix)}\n</body>", 1)
         if "js/linebreak.js" not in text:  # 日本語の改行を文節で（全ページ共通）
             text = text.replace("</head>", f'  <script type="module" src="{prefix}js/linebreak.js?v={ASSET_VER}"></script>\n</head>', 1)
+        if "manifest.webmanifest" not in text:  # ホーム画面アプリ（PWA）
+            text = text.replace("</head>", pwa_tags(prefix).lstrip("\n") + "\n</head>", 1)
         if NAV_START in text:
             text = replace_block(text, NAV_START, NAV_END, block)
         else:
