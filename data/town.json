@@ -1806,5 +1806,26 @@
       "editorial": "2026-12-03T10:37:13+09:00",
       "publish": "2026-12-03T10:37:19+09:00"
     }
+  },
+  {
+    "kind": "event",
+    "title": "MADE IN ENOSHIMA 2026",
+    "when": "2026年12月4日（金）～12月16日（水）12:00～19:00",
+    "date_start": "2026-12-04",
+    "date_end": "2026-12-16",
+    "place": "江の島サムエル・コッキング苑内 UMIYAMAGALLERY",
+    "area": "藤沢市",
+    "summary": "8名の作家による作品展示とグッズ販売。週末を中心に有料ワークショップも不定期開催。",
+    "source_name": "江の島サムエル・コッキング苑（Instagram）",
+    "url": "https://www.instagram.com/p/DggvtMhkSBD/",
+    "added": "2026-12-05",
+    "check": {
+      "status": "PUBLISH_APPROVED",
+      "hash": "0b7fdf5179f543bf",
+      "source": "2026-12-05T06:49:28+09:00",
+      "fact": "2026-12-05T06:49:28+09:00",
+      "editorial": "2026-12-05T06:49:28+09:00",
+      "publish": "2026-12-05T06:49:28+09:00"
+    }
   }
 ]
